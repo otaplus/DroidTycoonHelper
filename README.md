@@ -31,6 +31,12 @@ Incluye dos formatos que se alimentan de los mismos archivos JSON:
 - Funciona 100 % offline mediante `WebView` con los JSON e imágenes empaquetados como assets.
 - Progreso guardado en `SharedPreferences` a través de un puente `@JavascriptInterface`.
 
+<p align="center">
+  <img src="docs/screenshots/android-catalogo.png" alt="Catálogo de droids con retratos" width="260">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/android-ficha.png" alt="Ficha de un droid con su retrato" width="260">
+</p>
+
 ---
 
 ## Requisitos
