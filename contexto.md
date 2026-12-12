@@ -151,11 +151,13 @@ powershell -ExecutionPolicy Bypass -File .\tools\fetch_droid_images.ps1
 ## 5. Ideas / próximos pasos sugeridos para futuras iteraciones
 
 Cuando el usuario quiera ampliar la aplicación, estas son las mejoras de mayor valor:
-1. **Completar datos exactos desde `#/droid/<slug>` en `droidarchives.co.uk`:** extraer costos reales por variante (cuando existan), tiempos de fabricación/misión exactos y notas/traits de cada uno de los 114 droids.
-2. **Ampliar Rebirths (10–50) y Super Rebirth (SRB) / Cristales Nova:** añadir ciclos y rutas adicionales en `data/progression.json` y un planificador de árbol de mejoras de Cristales Nova.
-3. **Planificador de Base (Base Planner):** replicar en una pestaña dedicada la distribución de ranuras (`Trabajador`, `Astromecánico`, `Combate`, `Protocolo`, `Lounge`) para calcular combinaciones óptimas de ingresos y bonos de emparejamiento.
-4. **Paridad opcional en Android (`android/app/src/main/assets/index.html`):** agregar la calculadora de Crítico/Multi-Strike y el checklist de progresión si el usuario quiere llevar también esas pestañas al móvil, o importar/exportar `user_state.json` entre PC y teléfono.
-5. **Icono personalizado para `.exe`:** agregar un `.ico` en `--icon` dentro de `build_exe.ps1` (actualmente usa el icono por defecto de PyInstaller).
+
+1. **Costos e ingresos reales desde `droidarchives.co.uk`:** el sitio publica `https://droidarchives.co.uk/data/droids.json` con **costos, ingresos, tiempos de fabricación y precios de venta reales por cada variante** (`DEFAULT`, `GOLD`, `DIAMOND`, `RAINBOW`, `BESKAR`, `GALACTIC`, `STELLAR`, `KYBER`, `KYBER_*`, `SCOURGE`). Nuestro `base_cost` sigue siendo una **estimación** (ver sección 3). Migrar a esos valores reales es la mejora de datos más importante pendiente.
+2. **Retratos por variante (color):** hoy hay una sola imagen por droid (variante Base). El mismo JSON del sitio expone `portraits.<VARIANTE>` para las 13 variantes: son ~1.500 archivos, así que habría que decidir compresión (WebP) y peso del APK antes de hacerlo.
+3. **Ampliar Rebirths (10–50) y Super Rebirth (SRB) / Cristales Nova:** añadir ciclos y rutas adicionales en `data/progression.json` y un planificador de árbol de mejoras de Cristales Nova.
+4. **Planificador de Base (Base Planner):** replicar en una pestaña dedicada la distribución de ranuras (`Trabajador`, `Astromecánico`, `Combate`, `Protocolo`, `Lounge`) para calcular combinaciones óptimas de ingresos y bonos de emparejamiento.
+5. **Paridad opcional en Android (`android/app/src/main/assets/index.html`):** agregar la calculadora de Crítico/Multi-Strike y el checklist de progresión si el usuario quiere llevar también esas pestañas al móvil, o importar/exportar `user_state.json` entre PC y teléfono.
+6. **Icono personalizado para `.exe`:** agregar un `.ico` en `--icon` dentro de `build_exe.ps1` (actualmente usa el icono por defecto de PyInstaller).
 
 ---
 
@@ -165,4 +167,71 @@ Se generan localmente y se usan en el README. No forman parte de la app:
 
 - desktop-catalogo.png y desktop-ficha.png: app de escritorio ejecutada desde el código fuente.
 - desktop-exe.png: el .exe empaquetado, para comprobar que las imágenes se resuelven dentro del bundle de PyInstaller.
-- ndroid-catalogo.png y ndroid-ficha.png: index.html renderizado en Chrome headless con un AndroidBridge simulado que inyecta los JSON.
+- android-catalogo.png y android-ficha.png: index.html renderizado en Chrome headless con un AndroidBridge simulado que inyecta los JSON.
+---
+
+## 7. Publicación de versiones y descargas (GitHub Releases)
+
+Los usuarios finales **no** deben descargar el repositorio: bajan los binarios desde *Releases*. El README enlaza a:
+
+- `https://github.com/otaplus/DroidTycoonHelper/releases/latest/download/DroidTycoonHelper.exe`
+- `https://github.com/otaplus/DroidTycoonHelper/releases/latest/download/DroidTycoonCatalogo.apk`
+
+La forma `/releases/latest/download/<nombre>` es estable: al publicar una versión nueva, los mismos enlaces sirven el archivo más reciente. **Mantén esos dos nombres de archivo** al adjuntar los binarios o los enlaces del README se romperán.
+
+### Flujo para publicar una versión
+
+1. Subir `versionName` y `versionCode` en `android/app/build.gradle.kts`.
+2. Compilar: `build_exe.ps1` y `build_apk.ps1`.
+3. Verificar: pruebas unitarias, abrir el `.exe` y abrir la ficha de un droid en ambos.
+4. Commit y push de los binarios actualizados de `dist/` (están versionados a propósito para que el clon quede listo).
+5. Crear etiqueta y release con los adjuntos:
+
+```powershell
+gh release create v1.0.0 --title "Droid Tycoon Helper 1.0.0" --target main `
+  --notes "Notas de la version en espanol, con vinetas." `
+  --attach dist/DroidTycoonHelper.exe --attach dist/DroidTycoonCatalogo.apk
+```
+
+Convención: etiqueta `vX.Y.Z`, título `Droid Tycoon Helper X.Y.Z` y notas en español. Para una versión siguiente usa `v1.1.0`, `v1.2.0`, etc.: los enlaces del README seguirán apuntando a la última.
+
+---
+
+## 8. Estado del repositorio y convenciones (para quien continúe)
+
+### Estado actual
+
+- **Remoto:** `https://github.com/otaplus/DroidTycoonHelper` (público). Rama principal: `main`.
+- **Última versión publicada:** `v1.0.0` (12 de diciembre de 2026). Escritorio y APK comparten ese número.
+- **Binarios versionados en `dist/`:** `DroidTycoonHelper.exe` (~26,2 MB, incluye retratos y Pillow) y `DroidTycoonCatalogo.apk` (~8,2 MB, `versionCode 1`).
+- **Pruebas:** 7 en `tests/test_core.py`, incluida la cobertura de retratos de los 114 droids.
+- **Estado funcional:** escritorio con catálogo + retratos + calculadoras + guía; Android con catálogo + retratos + guía de Rebirths. Ambos 100 % en español, con nombres de droids en inglés.
+
+### Convenciones del proyecto
+
+- Interfaz, etiquetas, mensajes de error y documentación **en español**; nombres propios de droids **siempre en inglés**.
+- `data/` es la **fuente única de verdad** de los datos; no dupliques JSON en `android/` a mano (Gradle los copia).
+- `android/app/src/main/assets/images/` es **generado**: se edita `data/images/` y se recompila.
+- No borres `android/gradle.properties` (`android.overridePathCheck=true` existe por la `ñ` de la ruta).
+- Commits en español, sin acentos y en imperativo (`Agrega…`, `Corrige…`, `Documenta…`).
+- Si cambias el esquema de `droids.json` o `progression.json`, **incrementa `schema_version`** para que los usuarios reciban la migración automática.
+- Las capturas de `docs/screenshots/` son solo documentación; se regeneran a mano.
+
+### Cómo arrancar en una máquina nueva
+
+```powershell
+git clone https://github.com/otaplus/DroidTycoonHelper.git
+cd DroidTycoonHelper
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe main.py
+```
+
+Para Android hace falta JDK + Android SDK; ver sección 4.
+
+### Limitaciones conocidas (no son errores nuevos)
+
+- El progreso **no** se sincroniza entre escritorio (`%AppData%\DroidTycoonHelper\user_state.json`) y Android (`SharedPreferences`).
+- Los binarios no están firmados: SmartScreen y el instalador de Android avisan.
+- Los costos base de `droids.json` son estimaciones (ver sección 3 y la idea 1 de la sección 5).

@@ -2,6 +2,24 @@
 
 Aplicación compañera en español para **Star Wars: Droid Tycoon** (Fortnite Creative), inspirada en [Droid Archives](https://droidarchives.co.uk/).
 
+## ⬇️ Descargar
+
+**No necesitas descargar el repositorio.** Usa estos enlaces: llevan siempre a la **última versión publicada**.
+
+| Plataforma | Descarga directa | Notas |
+| --- | --- | --- |
+| **Windows (PC)** | **[DroidTycoonHelper.exe](https://github.com/otaplus/DroidTycoonHelper/releases/latest/download/DroidTycoonHelper.exe)** | Portable: doble clic y listo, sin instalación |
+| **Android** | **[DroidTycoonCatalogo.apk](https://github.com/otaplus/DroidTycoonHelper/releases/latest/download/DroidTycoonCatalogo.apk)** | Activa «Instalar apps de orígenes desconocidos» si el móvil lo pide |
+
+[![Última versión](https://img.shields.io/github/v/release/otaplus/DroidTycoonHelper?label=versi%C3%B3n&color=38BDF8)](https://github.com/otaplus/DroidTycoonHelper/releases/latest)
+[![Descargas](https://img.shields.io/github/downloads/otaplus/DroidTycoonHelper/total?label=descargas&color=22C55E)](https://github.com/otaplus/DroidTycoonHelper/releases)
+
+> Si ya lo usabas, vuelve a [Releases](https://github.com/otaplus/DroidTycoonHelper/releases) para actualizar. Tu progreso se conserva.
+>
+> Los binarios no están firmados: Windows puede mostrar el aviso de SmartScreen («Más información» → «Ejecutar de todas formas») y Android puede pedir confirmación al instalar el APK. Es lo normal en una app de fans sin firma comercial.
+
+---
+
 Incluye dos formatos que se alimentan de los mismos archivos JSON:
 
 | Formato | Archivo | Descripción |
