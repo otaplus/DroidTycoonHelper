@@ -18,6 +18,7 @@ Incluye dos formatos que se alimentan de los mismos archivos JSON:
 ### Versión de escritorio (Windows)
 
 - **Catálogo** de 114 droids y 28 fusiones, con buscador, filtros por categoría/rareza y ficha detallada.
+- **Nombre y retrato de cada droid** en la lista del catálogo y en su ficha.
 - **Calculadora de economía:** KPIs, multiplicador de ingresos, ingresos de Icónicos en `%/s`, ROI, Crítico y Multi-Strike.
 - **Planificador de Rebirths** (niveles 1–9) con requisitos, costos, recompensas y consejos.
 - **Guía de progresión** con checklist interactivo por fases y progreso global guardado.
@@ -37,12 +38,18 @@ Incluye dos formatos que se alimentan de los mismos archivos JSON:
   <img src="docs/screenshots/android-ficha.png" alt="Ficha de un droid con su retrato" width="260">
 </p>
 
+### Capturas de la versión de escritorio
+
+![Catálogo de escritorio con retratos](docs/screenshots/desktop-catalogo.png)
+
+![Ficha de escritorio con retrato](docs/screenshots/desktop-ficha.png)
+
 ---
 
 ## Requisitos
 
 - **Python 3.14+** (probado con 3.14.7)
-- **Dependencias de Python:** `customtkinter==6.0.0`, `pyinstaller==6.22.3` (`requirements.txt`)
+- **Dependencias de Python:** `customtkinter==6.0.0`, `pyinstaller==6.22.3`, `pillow==13.0.0` (`requirements.txt`)
 - **Android:** JDK (Android Studio JBR), Android SDK con `platforms/android-37.0` y `build-tools/36.0.0`, Gradle 9.6.0
 
 Instalación de dependencias:
@@ -93,7 +100,7 @@ El script empareja los 114 droids por nombre con `https://droidarchives.co.uk/da
 - `-Size 512` para más resolución (el APK crece en proporción).
 - `-Force` para volver a descargar imágenes ya existentes.
 
-> Las imágenes son obra de sus autores y se usan como referencia visual de un proyecto de fans sin ánimo de lucro. Fuente y créditos: [Droid Archives](https://droidarchives.co.uk/). El `.exe` de escritorio **no** las incluye (ver `DroidTycoonHelper.spec`), para no añadir ~7 MB sin uso.
+> Las imágenes son obra de sus autores y se usan como referencia visual de un proyecto de fans sin ánimo de lucro. Fuente y créditos: [Droid Archives](https://droidarchives.co.uk/). Las usan **las dos aplicaciones**: el escritorio las empaqueta en el `.exe` (vía `DroidTycoonHelper.spec`) y el APK las copia a sus assets con Gradle.
 
 ---
 
@@ -109,7 +116,7 @@ El script empareja los 114 droids por nombre con `https://droidarchives.co.uk/da
 ├── data/                      # ÚNICA FUENTE DE VERDAD (compartida PC + Android)
 │   ├── droids.json            # 114 droids, 28 fusiones, 6 variantes
 │   ├── progression.json       # Rebirths 1-9, checklist, tips
-│   └── images/                # 114 retratos PNG (solo app Android)
+│   └── images/                # 114 retratos PNG (las usan escritorio y Android)
 ├── tools/
 │   └── fetch_droid_images.ps1 # Descarga y optimiza las imágenes de los droids
 ├── src/
@@ -118,7 +125,8 @@ El script empareja los 114 droids por nombre con `https://droidarchives.co.uk/da
 │   ├── data_loader.py         # Lectura y validación de JSON
 │   ├── state_manager.py       # Persistencia atómica del progreso
 │   ├── economy.py             # Economía, ROI, Rebirths, Crítico/Multi-Strike
-│   └── ui/                    # theme, app, catalog_tab, calculator_tab, guide_tab
+│   ├── images.py              # Resolución de la carpeta data/images
+│   └── ui/                    # theme, app, droid_images, catalog_tab, calculator_tab, guide_tab
 ├── tests/
 │   └── test_core.py           # Pruebas unitarias (unittest)
 ├── android/                   # Proyecto Android nativo (Java + WebView offline)
@@ -126,6 +134,7 @@ El script empareja los 114 droids por nombre con `https://droidarchives.co.uk/da
 │       ├── java/…/MainActivity.java
 │       ├── assets/            # index.html + JSON sincronizados por Gradle
 │       └── res/
+├── docs/screenshots/          # Capturas usadas en este README
 └── dist/                      # Binarios compilados listos para usar
 ```
 

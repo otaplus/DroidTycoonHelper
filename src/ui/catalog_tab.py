@@ -6,7 +6,12 @@ import customtkinter as ctk
 
 from src.economy import get_droid_income, get_droid_tier_cost
 from src.models import Droid, GameData, UserState, format_credits
+from src.ui.droid_images import get_droid_image
 from src.ui.theme import CATEGORY_COLORS, COLORS, RARITY_COLORS
+
+# Tamaños de los retratos en el catálogo de escritorio
+ROW_IMAGE_SIZE = 44
+DETAIL_IMAGE_SIZE = 132
 
 
 class CatalogTab(ctk.CTkFrame):
@@ -25,7 +30,7 @@ class CatalogTab(ctk.CTkFrame):
         self._on_state_changed = on_state_changed
 
         self._selected_droid_id: str | None = None
-        self._row_buttons: dict[str, ctk.CTkButton] = {}
+        self._row_buttons: dict[str, ctk.CTkFrame] = {}
         self._filter_after_id: str | None = None
 
         self.grid_columnconfigure(0, weight=5, minsize=280)
@@ -239,22 +244,40 @@ class CatalogTab(ctk.CTkFrame):
             label_text = f"{droid.name}   {badge}\n{droid.category} • {droid.rarity}{fusion_tag}{rb_tag} • {inc_tag}"
 
             is_selected = droid.id == self._selected_droid_id
-            btn = ctk.CTkButton(
+
+            row = ctk.CTkFrame(
                 self.list_scroll,
-                text=label_text,
-                anchor="w",
-                height=52,
-                corner_radius=8,
                 fg_color=COLORS["bg_card_hover"] if is_selected else COLORS["bg_card"],
-                hover_color=COLORS["bg_card_hover"],
                 border_width=1,
                 border_color=COLORS["accent"] if is_selected else COLORS["border"],
+                corner_radius=8,
+                height=64,
+            )
+            row.grid(row=idx, column=0, sticky="ew", padx=4, pady=3)
+            row.grid_propagate(False)
+            row.grid_columnconfigure(1, weight=1)
+
+            photo = get_droid_image(droid.id, ROW_IMAGE_SIZE)
+            if photo is not None:
+                thumb = ctk.CTkLabel(row, image=photo, text="", width=ROW_IMAGE_SIZE)
+                thumb.grid(row=0, column=0, padx=(8, 2), pady=8)
+                thumb.configure(cursor="hand2")
+                thumb.bind("<Button-1>", lambda _event, did=droid.id: self._select_droid(did))
+
+            btn = ctk.CTkButton(
+                row,
+                text=label_text,
+                anchor="w",
+                height=56,
+                corner_radius=6,
+                fg_color="transparent",
+                hover_color=COLORS["bg_card_hover"],
                 text_color=COLORS["text_primary"] if tier else COLORS["text_secondary"],
                 font=ctk.CTkFont(size=13, weight="bold" if tier else "normal"),
                 command=lambda did=droid.id: self._select_droid(did),
             )
-            btn.grid(row=idx, column=0, sticky="ew", padx=4, pady=3)
-            self._row_buttons[droid.id] = btn
+            btn.grid(row=0, column=1, sticky="ew", padx=(4, 8), pady=4)
+            self._row_buttons[droid.id] = row
 
         selected = data.droid_by_id(self._selected_droid_id) if self._selected_droid_id else None
         self._render_detail(selected)
@@ -289,7 +312,17 @@ class CatalogTab(ctk.CTkFrame):
         # Encabezado con nombre propio en inglés y badges en español
         header = ctk.CTkFrame(self.detail_scroll, fg_color=COLORS["bg_card"], corner_radius=10, border_width=1, border_color=COLORS["border"])
         header.grid(row=0, column=0, sticky="ew", padx=12, pady=(12, 8))
-        header.grid_columnconfigure(0, weight=1)
+        header.grid_columnconfigure(1, weight=1)
+
+        photo = get_droid_image(droid.id, DETAIL_IMAGE_SIZE)
+        if photo is not None:
+            ctk.CTkLabel(
+                header,
+                image=photo,
+                text="",
+                width=DETAIL_IMAGE_SIZE,
+                height=DETAIL_IMAGE_SIZE,
+            ).grid(row=0, column=0, rowspan=2, sticky="w", padx=(14, 8), pady=12)
 
         ctk.CTkLabel(
             header,
@@ -297,10 +330,10 @@ class CatalogTab(ctk.CTkFrame):
             font=ctk.CTkFont(size=22, weight="bold"),
             text_color=COLORS["text_primary"],
             anchor="w",
-        ).grid(row=0, column=0, sticky="w", padx=14, pady=(12, 4))
+        ).grid(row=0, column=1, sticky="w", padx=(0, 14), pady=(12, 4))
 
         badges_row = ctk.CTkFrame(header, fg_color="transparent")
-        badges_row.grid(row=1, column=0, sticky="w", padx=14, pady=(0, 12))
+        badges_row.grid(row=1, column=1, sticky="w", padx=(0, 14), pady=(0, 12))
 
         self._make_badge(badges_row, droid.rarity, RARITY_COLORS.get(droid.rarity, COLORS["accent"])).pack(side="left", padx=(0, 6))
         self._make_badge(badges_row, droid.category, CATEGORY_COLORS.get(droid.category, COLORS["text_secondary"])).pack(side="left", padx=(0, 6))

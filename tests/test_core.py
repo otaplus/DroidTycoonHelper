@@ -11,6 +11,7 @@ from src.economy import (
     evaluate_rebirth_plan,
     recommend_purchases,
 )
+from src.images import count_droid_images, get_droid_image_path, get_images_dir
 from src.models import UserState, format_credits, format_duration
 from src.state_manager import StateManager
 
@@ -94,6 +95,12 @@ class DroidTycoonCoreTests(unittest.TestCase):
         self.assertEqual(format_credits(1500), "1.5 K")
         self.assertEqual(format_credits(2500000), "2.5 M")
         self.assertEqual(format_duration(95), "1 m 35 s")
+
+    def test_every_droid_has_portrait(self) -> None:
+        self.assertIsNotNone(get_images_dir(), "No se encontró la carpeta data/images")
+        missing = [d.id for d in self.data.droids if get_droid_image_path(d.id) is None]
+        self.assertEqual(missing, [], f"Droids sin retrato: {missing}")
+        self.assertEqual(count_droid_images(), len(self.data.droids))
 
 
 if __name__ == "__main__":

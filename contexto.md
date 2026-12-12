@@ -22,7 +22,7 @@ Aplicación compañera para **Star Wars: Droid Tycoon** (Fortnite Creative), ins
 ```text
 D:\Programacion\Droid tycoon acompañante\
 ├── main.py                          # Entrada Windows (DPI awareness + DroidTycoonApp)
-├── requirements.txt                 # customtkinter==6.0.0, pyinstaller==6.22.3
+├── requirements.txt                 # customtkinter==6.0.0, pyinstaller==6.22.3, pillow==13.0.0
 ├── build_exe.ps1                    # Compila dist/DroidTycoonHelper.exe (--onefile --windowed)
 ├── build_apk.ps1                    # Compila dist/DroidTycoonCatalogo.apk con Gradle 9.6.0
 ├── DroidTycoonHelper.spec           # Generado por PyInstaller
@@ -30,7 +30,7 @@ D:\Programacion\Droid tycoon acompañante\
 ├── data/                            # ÚNICA FUENTE DE VERDAD (compartida entre PC y Android)
 │   ├── droids.json                  # schema_version: 2 (114 droids, 28 fusiones, 6 variantes)
 │   ├── progression.json             # schema_version: 1 (Rebirths 1-9, checklist 4 fases, tips)
-│   └── images/                      # 114 retratos PNG 256x256 (id.png), SOLO app Android
+│   └── images/                      # 114 retratos PNG 256x256 (id.png); los usan escritorio y Android
 ├── tools/
 │   └── fetch_droid_images.ps1       # Descarga y optimiza los retratos desde Droid Archives
 ├── src/
@@ -40,15 +40,17 @@ D:\Programacion\Droid tycoon acompañante\
 │   ├── data_loader.py               # Lectura y validación de JSON con DataLoadError en español
 │   ├── state_manager.py             # Persistencia atómica en %AppData%\DroidTycoonHelper\user_state.json
 │   ├── economy.py                   # Cálculo de economía, Icónicos %/s, ROI, Rebirths y Crítico/Multi-Strike
+│   ├── images.py                    # Resolución de data/images (bundle, junto al .exe o %AppData%)
 │   └── ui/
 │       ├── __init__.py
 │       ├── theme.py                 # Paleta oscura gaming (COLORS, RARITY_COLORS, CATEGORY_COLORS)
 │       ├── app.py                   # Ventana principal CTk (Siempre visible, Opacidad, Modo compacto, Recargar JSON)
-│       ├── catalog_tab.py           # Catálogo + buscador + filtros + ficha detallada + tabla de variantes
+│       ├── droid_images.py          # CTkImage por droid con caché (Pillow)
+│       ├── catalog_tab.py           # Catálogo con retratos + buscador + filtros + ficha + tabla de variantes
 │       ├── calculator_tab.py        # KPIs, multiplicador, planificador Rebirth, ROI, Crítico y Multi-Strike
 │       └── guide_tab.py             # Checklist interactivo por fases, progreso global y tabla de Rebirths
 ├── tests/
-│   └── test_core.py                 # 6 pruebas unitarias (unittest)
+│   └── test_core.py                 # 7 pruebas unitarias (unittest)
 ├── android/                         # Proyecto Android nativo ligero (Java + WebView offline + SharedPreferences)
 │   ├── build.gradle.kts             # AGP 9.5.3
 │   ├── settings.gradle.kts
@@ -66,8 +68,8 @@ D:\Programacion\Droid tycoon acompañante\
 │           │   └── images/          # 114 retratos copiados desde ../data/images por Gradle
 │           └── res/                 # strings.xml, styles.xml, mipmap-anydpi-v26, mipmap-xhdpi/ic_launcher.png
 └── dist/
-    ├── DroidTycoonHelper.exe        # Binario portable Windows (~12.66 MB)
-    └── DroidTycoonCatalogo.apk      # APK debug firmado v2 (~0.86 MB)
+    ├── DroidTycoonHelper.exe        # Binario portable Windows (~26 MB, incluye retratos y Pillow)
+    └── DroidTycoonCatalogo.apk      # APK debug firmado v2 (~8.2 MB, incluye retratos)
 ```
 
 ---
@@ -100,8 +102,8 @@ D:\Programacion\Droid tycoon acompañante\
 ### Imágenes de los droids (`data/images/`)
 - **Un PNG por droid**, nombrado con el `id` de `droids.json` (ej. `mouse.png`), 256×256 px y fondo transparente.
 - **Origen:** retratos `DEFAULT` publicados en `https://droidarchives.co.uk/data/droids.json` (campo `portraits.DEFAULT`), emparejados por el nombre exacto en inglés.
-- **Consumo:** solo la app Android. La tarea Gradle `syncSharedGameData` copia `data/images` a `android/app/src/main/assets/images` y `index.html` las referencia como `images/<id>.png` (miniatura de 58 px en la tarjeta del catálogo y 168 px en la ficha).
-- **Escritorio:** no usa imágenes y `DroidTycoonHelper.spec` empaqueta únicamente los dos JSON, para no añadir ~7 MB al `.exe`.
+- **Consumo en Android:** la tarea Gradle `syncSharedGameData` copia `data/images` a `android/app/src/main/assets/images` y `index.html` las referencia como `images/<id>.png` (miniatura de 58 px en la tarjeta del catálogo y 168 px en la ficha).
+- **Escritorio:** `src/images.py` resuelve la carpeta (bundle de PyInstaller o proyecto) y `src/ui/droid_images.py` crea y cachea los `CTkImage` por (droid, tamaño). Se muestran a 44 px en la lista y 132 px en la ficha. `DroidTycoonHelper.spec` empaqueta `data/images` y requiere Pillow.
 - **Actualizar:** ejecutar `tools/fetch_droid_images.ps1` (ver comandos). Si añades droids a `droids.json`, vuelve a ejecutarlo; los que no tengan retrato muestran la tarjeta sin imagen (`onerror` oculta el elemento) sin romper la interfaz.
 
 ---
@@ -117,7 +119,7 @@ D:\Programacion\Droid tycoon acompañante\
 
 ### Comandos exactos
 
-**1. Ejecutar pruebas unitarias (6 tests):**
+**1. Ejecutar pruebas unitarias (7 tests):**
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
@@ -154,3 +156,13 @@ Cuando el usuario quiera ampliar la aplicación, estas son las mejoras de mayor 
 3. **Planificador de Base (Base Planner):** replicar en una pestaña dedicada la distribución de ranuras (`Trabajador`, `Astromecánico`, `Combate`, `Protocolo`, `Lounge`) para calcular combinaciones óptimas de ingresos y bonos de emparejamiento.
 4. **Paridad opcional en Android (`android/app/src/main/assets/index.html`):** agregar la calculadora de Crítico/Multi-Strike y el checklist de progresión si el usuario quiere llevar también esas pestañas al móvil, o importar/exportar `user_state.json` entre PC y teléfono.
 5. **Icono personalizado para `.exe`:** agregar un `.ico` en `--icon` dentro de `build_exe.ps1` (actualmente usa el icono por defecto de PyInstaller).
+
+---
+
+## 6. Capturas para documentación (docs/screenshots/)
+
+Se generan localmente y se usan en el README. No forman parte de la app:
+
+- desktop-catalogo.png y desktop-ficha.png: app de escritorio ejecutada desde el código fuente.
+- desktop-exe.png: el .exe empaquetado, para comprobar que las imágenes se resuelven dentro del bundle de PyInstaller.
+- ndroid-catalogo.png y ndroid-ficha.png: index.html renderizado en Chrome headless con un AndroidBridge simulado que inyecta los JSON.
