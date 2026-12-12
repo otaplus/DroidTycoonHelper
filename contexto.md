@@ -190,8 +190,16 @@ La forma `/releases/latest/download/<nombre>` es estable: al publicar una versi�
 ```powershell
 gh release create v1.0.0 --title "Droid Tycoon Helper 1.0.0" --target main `
   --notes "Notas de la version en espanol, con vinetas." `
-  --attach dist/DroidTycoonHelper.exe --attach dist/DroidTycoonCatalogo.apk
+  'dist\DroidTycoonHelper.exe' 'dist\DroidTycoonCatalogo.apk'
 ```
+
+Los binarios van como **argumentos posicionales**: `gh` 2.106 no tiene la opción `--attach`. Después conviene comprobar que los enlaces responden:
+
+```powershell
+curl.exe -sIL https://github.com/otaplus/DroidTycoonHelper/releases/latest/download/DroidTycoonHelper.exe
+```
+
+Debe devolver `HTTP/2 200` y un `content-length` igual al tamaño del `.exe`.
 
 Convención: etiqueta `vX.Y.Z`, título `Droid Tycoon Helper X.Y.Z` y notas en español. Para una versión siguiente usa `v1.1.0`, `v1.2.0`, etc.: los enlaces del README seguirán apuntando a la última.
 
