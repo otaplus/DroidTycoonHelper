@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Entorno virtual
+.venv/
+venv/
+
+# Artefactos de empaquetado (PyInstaller)
+build/
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# Respaldos de datos creados por la app al migrar de esquema
+*.bak.json
+
+# Sistema operativo / editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/

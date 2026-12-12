@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "notes": "Guía de progresión, checklist y requisitos de Rebirth para Star Wars: Droid Tycoon. Todos los nombres de droids se mantienen en inglés.",
+  "rebirths": [
+    {
+      "level": 1,
+      "title": "Rebirth 0 -> 1",
+      "credit_cost": 10000,
+      "reward": "Desbloquea Ranura de Trabajador",
+      "requirements": [
+        { "droid": "CB", "tier_id": "base" },
+        { "droid": "PIT", "tier_id": "base" },
+        { "droid": "DRK-1 PROBE", "tier_id": "base" }
+      ],
+      "tip": "Los droids requeridos deben estar desplegados en tu base (en ranuras activas o zona de descanso); no cuentan si solo están en el inventario."
+    },
+    {
+      "level": 2,
+      "title": "Rebirth 1 -> 2",
+      "credit_cost": 150000,
+      "reward": "Desbloquea Ranura de Astromecánico",
+      "requirements": [
+        { "droid": "BDX EXPLORER", "tier_id": "base" },
+        { "droid": "2BB", "tier_id": "base" },
+        { "droid": "BAL-CORE", "tier_id": "base" }
+      ],
+      "tip": "Empieza a despachar misiones astromecánicas en cuanto tengas esta ranura activa para subir rápido el XP de Droidsmith."
+    },
+    {
+      "level": 3,
+      "title": "Rebirth 2 -> 3",
+      "credit_cost": 975000,
+      "reward": "Desbloquea Ranura de Combate y acceso a Fusión",
+      "requirements": [
+        { "droid": "A-LT", "tier_id": "base" },
+        { "droid": "B-U4D", "tier_id": "base" },
+        { "droid": "R9", "tier_id": "gold" }
+      ],
+      "tip": "Ahorra 400,000 créditos extra tras el Rebirth 3 para construir la Estación de Fusión cuanto antes."
+    },
+    {
+      "level": 4,
+      "title": "Rebirth 3 -> 4",
+      "credit_cost": 2950000,
+      "reward": "Desbloquea Ranura de Trabajador",
+      "requirements": [
+        { "droid": "ARG", "tier_id": "gold" },
+        { "droid": "B1 SECURITY", "tier_id": "gold" },
+        { "droid": "GROUNDMECH", "tier_id": "base" }
+      ],
+      "tip": "Recuerda que un droid en variante superior (ej. Diamante) también cumple el requisito de Oro."
+    },
+    {
+      "level": 5,
+      "title": "Rebirth 4 -> 5",
+      "credit_cost": 5350000,
+      "reward": "Desbloquea Ranura de Astromecánico",
+      "requirements": [
+        { "droid": "B-U4D", "tier_id": "gold" },
+        { "droid": "Hov-R", "tier_id": "gold" },
+        { "droid": "R9", "tier_id": "diamond" }
+      ],
+      "tip": "Combina tus ingresos de ranuras de trabajador (+10% al emparejar categoría) con fusiones Épicas como ARM-CORE."
+    },
+    {
+      "level": 6,
+      "title": "Rebirth 5 -> 6",
+      "credit_cost": 9850000,
+      "reward": "Desbloquea Ranura de Combate",
+      "requirements": [
+        { "droid": "A-LT", "tier_id": "diamond" },
+        { "droid": "ARG", "tier_id": "diamond" },
+        { "droid": "Groundmech", "tier_id": "gold" }
+      ],
+      "tip": "Empieza a invertir en probabilidad de Crítico y conserva tus copias sobrantes para fusiones Legendarias."
+    },
+    {
+      "level": 7,
+      "title": "Rebirth 6 -> 7",
+      "credit_cost": 14500000,
+      "reward": "Desbloquea Ranura de Protocolo",
+      "requirements": [
+        { "droid": "B-U4D", "tier_id": "diamond" },
+        { "droid": "B1 SECURITY", "tier_id": "diamond" },
+        { "droid": "BB", "tier_id": "gold" }
+      ],
+      "tip": "Las ranuras de Protocolo potencian la economía global; coloca ahí tus mejores unidades de protocolo."
+    },
+    {
+      "level": 8,
+      "title": "Rebirth 7 -> 8",
+      "credit_cost": 36000000,
+      "reward": "Desbloquea Ranura de Astromecánico",
+      "requirements": [
+        { "droid": "Hov-R", "tier_id": "diamond" },
+        { "droid": "Lo", "tier_id": "gold" },
+        { "droid": "Util-Tec", "tier_id": "gold" }
+      ],
+      "tip": "Usa fusiones Míticas como XONK o AXI-POD en ranuras libres para acelerar el salto a decenas de millones."
+    },
+    {
+      "level": 9,
+      "title": "Rebirth 8 -> 9",
+      "credit_cost": 89000000,
+      "reward": "Desbloquea Ranura de Combate",
+      "requirements": [
+        { "droid": "TRAK-R", "tier_id": "gold" },
+        { "droid": "R6", "tier_id": "gold" },
+        { "droid": "GROUNDMECH", "tier_id": "rainbow" }
+      ],
+      "tip": "Groundmech en Arcoíris exige muchos recursos: mejora tu Crítico y Multi-Strike antes de farmear sus piezas."
+    }
+  ],
+  "checklist_phases": [
+    {
+      "id": "phase_1",
+      "title": "Fase 1: Arranque de Fábrica y Primer Rebirth",
+      "description": "Configura tu economía inicial, aprovecha el bono por tipo de ranura y completa el Rebirth 1.",
+      "items": [
+        {
+          "id": "p1_depots",
+          "text": "Construir los primeros depósitos de fábrica y generar flujo con MOUSE y PIT.",
+          "note": "No dejes ranuras vacías al inicio; cualquier droid activo suma ingresos pasivos."
+        },
+        {
+          "id": "p1_slot_match",
+          "text": "Emparejar droids Trabajadores en Ranuras de Trabajador para activar el bono de +10% créditos.",
+          "note": "Revisa siempre que el rol coincida con la ranura (Trabajador, Astromecánico, Combate)."
+        },
+        {
+          "id": "p1_rb1_prep",
+          "text": "Desplegar en base: CB (Base), PIT (Base) y DRK-1 PROBE (Base).",
+          "note": "Deben estar colocados en la base o zona de descanso para que cuenten."
+        },
+        {
+          "id": "p1_rb1_done",
+          "text": "Alcanzar 10,000 créditos y ejecutar Rebirth 1.",
+          "note": "Desbloquea tu primera ranura adicional de Trabajador."
+        }
+      ]
+    },
+    {
+      "id": "phase_2",
+      "title": "Fase 2: Misiones Astromecánicas y Rebirth 2-3",
+      "description": "Desbloquea despachos astromecánicos, sube variantes a Oro y abre la Estación de Fusión.",
+      "items": [
+        {
+          "id": "p2_rb2",
+          "text": "Reunir 150,000 créditos + BDX EXPLORER, 2BB y BAL-CORE (Base) para Rebirth 2.",
+          "note": "Habilita el sistema de misiones astromecánicas para farmear XP y planos."
+        },
+        {
+          "id": "p2_astro_loop",
+          "text": "Mantener activas las misiones astromecánicas con CB, 2BB o R9.",
+          "note": "Los droids Astromecánicos aumentan tu multiplicador de XP de Droidsmith."
+        },
+        {
+          "id": "p2_rb3",
+          "text": "Subir R9 a Oro y conseguir A-LT y B-U4D (Base) + 975,000 créditos para Rebirth 3.",
+          "note": "Recuerda que un tier mayor (Diamante+) cubre automáticamente requisitos de Oro."
+        },
+        {
+          "id": "p2_fusion_station",
+          "text": "Construir la Estación de Fusión (400,000 créditos) tras llegar a Rebirth 3.",
+          "note": "Te permite combinar 3 droids para crear unidades Raras, Épicas, Legendarias y Míticas."
+        }
+      ]
+    },
+    {
+      "id": "phase_3",
+      "title": "Fase 3: Optimización de Variantes y Fusiones",
+      "description": "Escala de Oro a Diamante/Arcoíris y aprovecha fusiones rentables para multiplicar ingresos.",
+      "items": [
+        {
+          "id": "p3_fusion_rule",
+          "text": "Fusionar siempre 3 ingredientes de la misma variante (ej. todos Oro) para no perder calidad.",
+          "note": "La fusión toma la calidad del droid MÁS BAJO usado en la receta."
+        },
+        {
+          "id": "p3_early_fusions",
+          "text": "Fabricar primeras fusiones rentables: WHL-EX, BTL-R o ARM-CORE.",
+          "note": "Multiplican drásticamente tus créditos/hora frente a droids comunes."
+        },
+        {
+          "id": "p3_droidex",
+          "text": "Registrar nuevas variantes en el Droidex para acumular multiplicadores de colección.",
+          "note": "Cada variante nueva (Base -> Oro -> Diamante -> Arcoíris -> Beskar) suma progreso."
+        },
+        {
+          "id": "p3_rb4_7",
+          "text": "Completar Rebirths 4 al 7 subiendo ARG, B-U4D, HOV-R y B1 SECURITY a Oro/Diamante.",
+          "note": "Planifica no vender copias necesarias para fusiones futuras como FUS-3 o QIK-BIT."
+        }
+      ]
+    },
+    {
+      "id": "phase_4",
+      "title": "Fase 4: Crítico, Multi-Strike y Super Rebirth (SRB)",
+      "description": "Domina el meta de pico, desbloquea droids Icónicos y reinicia con Cristales Nova.",
+      "items": [
+        {
+          "id": "p4_crit_balance",
+          "text": "Subir Probabilidad de Crítico hacia ~100% (apoyándote en CHOPPER si lo tienes).",
+          "note": "Con crítico cercano al 100%, los tiempos de fabricación pesada caen en picado."
+        },
+        {
+          "id": "p4_multistrike",
+          "text": "Invertir en Multi-Strike y Daño Crítico usando la Calculadora de Crítico.",
+          "note": "El Multi-Strike se activa en cadena sobre tus golpes críticos."
+        },
+        {
+          "id": "p4_mythic_fusions",
+          "text": "Preparar fusiones Míticas (X-ONK, AXI-POD, RIV-3T, LUG-G) con IG-11 MARSHAL si está disponible.",
+          "note": "IG-11 Marshal reduce a la mitad el tiempo de espera en la Estación de Fusión."
+        },
+        {
+          "id": "p4_srb",
+          "text": "Realizar Super Rebirth (a partir de ciclos altos) e invertir Cristales Nova en C-3PO o BB-8.",
+          "note": "Los multiplicadores permanentes y droids Icónicos aceleran enormemente cada ciclo nuevo."
+        }
+      ]
+    }
+  ],
+  "quick_tips": [
+    "Un droid en variante superior siempre satisface un requisito de variante inferior en los Rebirths.",
+    "En la Estación de Fusión, usa 3 droids de la misma calidad: 2 Diamante + 1 Base dará un resultado Base.",
+    "Coloca Trabajadores en ranuras de Trabajador y Astromecánicos en ranuras de Astromecánico para no perder bonificaciones.",
+    "Los droids solo cuentan para Rebirth si están desplegados en tu base (incluyendo la zona de descanso/lounge).",
+    "Antes de hacer un Super Rebirth, verifica qué bonos permanentes de Cristales Nova te dan mayor retorno."
+  ]
+}
