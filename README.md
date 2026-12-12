@@ -27,7 +27,8 @@ Incluye dos formatos que se alimentan de los mismos archivos JSON:
 ### Versión Android
 
 - Catálogo y guía de Rebirths en una interfaz oscura optimizada para móvil.
-- Funciona 100 % offline mediante `WebView` con los JSON empaquetados como assets.
+- **Retrato de cada droid** en las tarjetas del catálogo y en su ficha, guardado como asset local.
+- Funciona 100 % offline mediante `WebView` con los JSON e imágenes empaquetados como assets.
 - Progreso guardado en `SharedPreferences` a través de un puente `@JavascriptInterface`.
 
 ---
@@ -71,6 +72,25 @@ powershell -ExecutionPolicy Bypass -File .\build_apk.ps1
 
 ---
 
+## Imágenes de los droids
+
+La carpeta `data/images/` contiene un retrato PNG por droid (256×256, fondo transparente), nombrado con el `id` de cada entrada de `data/droids.json` (por ejemplo `mouse.png`). Es la fuente única que consume la app Android: la tarea de Gradle `syncSharedGameData` la copia a `android/app/src/main/assets/images/` y la interfaz las muestra como miniatura en el catálogo y como imagen grande en la ficha.
+
+Para regenerarlas o actualizarlas desde el sitio de referencia:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\fetch_droid_images.ps1
+```
+
+El script empareja los 114 droids por nombre con `https://droidarchives.co.uk/data/droids.json` y descarga el retrato de la variante Base. Opciones útiles:
+
+- `-Size 512` para más resolución (el APK crece en proporción).
+- `-Force` para volver a descargar imágenes ya existentes.
+
+> Las imágenes son obra de sus autores y se usan como referencia visual de un proyecto de fans sin ánimo de lucro. Fuente y créditos: [Droid Archives](https://droidarchives.co.uk/). El `.exe` de escritorio **no** las incluye (ver `DroidTycoonHelper.spec`), para no añadir ~7 MB sin uso.
+
+---
+
 ## Estructura del proyecto
 
 ```text
@@ -82,7 +102,10 @@ powershell -ExecutionPolicy Bypass -File .\build_apk.ps1
 ├── contexto.md                # Documentación técnica detallada del proyecto
 ├── data/                      # ÚNICA FUENTE DE VERDAD (compartida PC + Android)
 │   ├── droids.json            # 114 droids, 28 fusiones, 6 variantes
-│   └── progression.json       # Rebirths 1-9, checklist, tips
+│   ├── progression.json       # Rebirths 1-9, checklist, tips
+│   └── images/                # 114 retratos PNG (solo app Android)
+├── tools/
+│   └── fetch_droid_images.ps1 # Descarga y optimiza las imágenes de los droids
 ├── src/
 │   ├── paths.py               # Rutas dev/frozen y migración de esquema
 │   ├── models.py              # Dataclasses y formateadores

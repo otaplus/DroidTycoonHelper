@@ -16,6 +16,8 @@ android/.gradle/
 android/build/
 android/app/build/
 android/local.properties
+# Copia generada por la tarea syncSharedGameData (el origen es data/images)
+android/app/src/main/assets/images/
 
 # Respaldos de datos creados por la app al migrar de esquema
 *.bak.json
@@ -26,3 +28,9 @@ desktop.ini
 .DS_Store
 .idea/
 .vscode/
+
+# Previsualizaciones locales de la interfaz móvil
+.preview/
+
+# Carpeta data creada junto al .exe al ejecutarse
+dist/data/

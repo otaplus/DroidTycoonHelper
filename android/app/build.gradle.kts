@@ -29,6 +29,9 @@ android {
 val syncSharedGameData by tasks.registering(Copy::class) {
     from(rootProject.file("../data/droids.json"))
     from(rootProject.file("../data/progression.json"))
+    from(rootProject.file("../data/images")) {
+        into("images")
+    }
     into(layout.projectDirectory.dir("src/main/assets"))
 }
 

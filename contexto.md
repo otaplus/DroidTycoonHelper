@@ -29,7 +29,10 @@ D:\Programacion\Droid tycoon acompañante\
 ├── contexto.md                      # Este archivo
 ├── data/                            # ÚNICA FUENTE DE VERDAD (compartida entre PC y Android)
 │   ├── droids.json                  # schema_version: 2 (114 droids, 28 fusiones, 6 variantes)
-│   └── progression.json             # schema_version: 1 (Rebirths 1-9, checklist 4 fases, tips)
+│   ├── progression.json             # schema_version: 1 (Rebirths 1-9, checklist 4 fases, tips)
+│   └── images/                      # 114 retratos PNG 256x256 (id.png), SOLO app Android
+├── tools/
+│   └── fetch_droid_images.ps1       # Descarga y optimiza los retratos desde Droid Archives
 ├── src/
 │   ├── __init__.py
 │   ├── paths.py                     # Rutas dev/frozen, %AppData%\DroidTycoonHelper y migración de esquema
@@ -52,14 +55,15 @@ D:\Programacion\Droid tycoon acompañante\
 │   ├── gradle.properties            # Incluye android.overridePathCheck=true por la 'ñ' en la ruta
 │   ├── local.properties             # sdk.dir=C:\Users\Win10Pc\AppData\Local\Android\Sdk
 │   └── app/
-│       ├── build.gradle.kts         # compileSdk=37, minSdk=24, targetSdk=36; syncSharedGameData copia ../data/*.json
+│       ├── build.gradle.kts         # compileSdk=37, minSdk=24, targetSdk=36; syncSharedGameData copia ../data/*.json y ../data/images
 │       └── src/main/
 │           ├── AndroidManifest.xml  # com.droidtycoon.catalogo / MainActivity
 │           ├── java/com/droidtycoon/catalogo/MainActivity.java  # WebView + AndroidBridge (@JavascriptInterface)
 │           ├── assets/
-│           │   ├── index.html       # UI móvil oscura en español (Catálogo + Guía de Rebirths)
+│           │   ├── index.html       # UI móvil oscura en español (Catálogo con retratos + Guía de Rebirths)
 │           │   ├── droids.json      # Copiado automáticamente por Gradle (task syncSharedGameData)
-│           │   └── progression.json # Copiado automáticamente por Gradle (task syncSharedGameData)
+│           │   ├── progression.json # Copiado automáticamente por Gradle (task syncSharedGameData)
+│           │   └── images/          # 114 retratos copiados desde ../data/images por Gradle
 │           └── res/                 # strings.xml, styles.xml, mipmap-anydpi-v26, mipmap-xhdpi/ic_launcher.png
 └── dist/
     ├── DroidTycoonHelper.exe        # Binario portable Windows (~12.66 MB)
@@ -92,6 +96,13 @@ D:\Programacion\Droid tycoon acompañante\
   - En `src/paths.py`, `ensure_editable_data_files()` compara `schema_version` entre los JSON empaquetados y los de la carpeta `data/` del usuario; si el empaquetado tiene una versión mayor, crea un respaldo `.vX.bak.json` y actualiza el archivo. **Importante:** si en el futuro modificas `droids.json` o `progression.json`, incrementa `"schema_version"` para que los usuarios que ya ejecutaron el `.exe` reciban la actualización automáticamente.
 - **Android:**
   - Estado guardado en `SharedPreferences` (`droid_tycoon_catalogo_prefs`, clave `user_state_json`) vía `AndroidBridge`.
+
+### Imágenes de los droids (`data/images/`)
+- **Un PNG por droid**, nombrado con el `id` de `droids.json` (ej. `mouse.png`), 256×256 px y fondo transparente.
+- **Origen:** retratos `DEFAULT` publicados en `https://droidarchives.co.uk/data/droids.json` (campo `portraits.DEFAULT`), emparejados por el nombre exacto en inglés.
+- **Consumo:** solo la app Android. La tarea Gradle `syncSharedGameData` copia `data/images` a `android/app/src/main/assets/images` y `index.html` las referencia como `images/<id>.png` (miniatura de 58 px en la tarjeta del catálogo y 168 px en la ficha).
+- **Escritorio:** no usa imágenes y `DroidTycoonHelper.spec` empaqueta únicamente los dos JSON, para no añadir ~7 MB al `.exe`.
+- **Actualizar:** ejecutar `tools/fetch_droid_images.ps1` (ver comandos). Si añades droids a `droids.json`, vuelve a ejecutarlo; los que no tengan retrato muestran la tarjeta sin imagen (`onerror` oculta el elemento) sin romper la interfaz.
 
 ---
 
@@ -126,6 +137,12 @@ powershell -ExecutionPolicy Bypass -File .\build_exe.ps1
 powershell -ExecutionPolicy Bypass -File .\build_apk.ps1
 ```
 *(Nota: `android/gradle.properties` mantiene `android.overridePathCheck=true` porque la ruta raíz contiene la letra `ñ` en `acompañante`. No eliminar esa línea si el proyecto sigue en esta ruta).*
+
+**5. Regenerar las imágenes de los droids (`data\images\`):**
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\fetch_droid_images.ps1
+```
+*(Requiere conexión a internet. Acepta `-Size 512` para más resolución y `-Force` para sobrescribir.)*
 
 ---
 

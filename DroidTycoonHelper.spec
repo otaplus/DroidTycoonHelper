@@ -1,7 +1,9 @@
 # -*- mode: python ; coding: utf-8 -*-
 from PyInstaller.utils.hooks import collect_all
 
-datas = [('data', 'data')]
+# Solo los JSON: las imágenes de data/images son exclusivas de la app Android
+# y no deben empaquetarse en el .exe (añadirían ~7 MB sin uso en escritorio).
+datas = [('data/droids.json', 'data'), ('data/progression.json', 'data')]
 binaries = []
 hiddenimports = []
 tmp_ret = collect_all('customtkinter')

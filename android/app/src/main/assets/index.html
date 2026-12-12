@@ -188,9 +188,46 @@
       border-radius: 12px;
       padding: 12px;
       display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      transition: background 0.12s ease;
+    }
+
+    /* Retrato del droid en la tarjeta del catálogo */
+    .droid-thumb {
+      width: 58px;
+      height: 58px;
+      flex: 0 0 58px;
+      object-fit: contain;
+      background: radial-gradient(circle at 50% 60%, rgba(56, 189, 248, 0.16), transparent 70%);
+      border-radius: 10px;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+    }
+
+    .card-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
       flex-direction: column;
       gap: 6px;
-      transition: background 0.12s ease;
+    }
+
+    /* Retrato grande en la ficha del droid */
+    .detail-hero {
+      display: flex;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 55%, rgba(56, 189, 248, 0.18), transparent 72%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .detail-hero img {
+      width: 168px;
+      height: 168px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.55));
     }
 
     .droid-card:active {
@@ -212,9 +249,13 @@
       font-size: 16px;
       font-weight: 800;
       color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .tier-badge {
+      flex: 0 0 auto;
       font-size: 11px;
       font-weight: 800;
       padding: 3px 9px;
@@ -245,6 +286,7 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--success);
+      white-space: nowrap;
     }
 
     .empty-state {
@@ -749,16 +791,26 @@
 
         return `
           <div class="droid-card ${tier ? "unlocked" : ""}" onclick="openDetail('${escapeHtml(d.id)}')">
-            <div class="card-top">
-              <div class="droid-name">${escapeHtml(d.name)}</div>
-              <div class="tier-badge" style="color:${badgeColor}; border-color:${badgeColor}44;">${escapeHtml(badgeText)}</div>
-            </div>
-            <div class="card-meta">
-              <span class="pill" style="color:${rarColor};">${escapeHtml(d.rarity)}</span>
-              <span class="pill" style="color:${catColor};">${escapeHtml(d.category)}</span>
-              ${fusionPill}
-              ${rbTag}
-              <span class="card-income">${escapeHtml(incomeDisplay)}</span>
+            <img
+              class="droid-thumb"
+              src="images/${encodeURIComponent(d.id)}.png"
+              alt="${escapeHtml(d.name)}"
+              loading="lazy"
+              decoding="async"
+              onerror="this.style.visibility='hidden'"
+            >
+            <div class="card-body">
+              <div class="card-top">
+                <div class="droid-name">${escapeHtml(d.name)}</div>
+                <div class="tier-badge" style="color:${badgeColor}; border-color:${badgeColor}44;">${escapeHtml(badgeText)}</div>
+              </div>
+              <div class="card-meta">
+                <span class="pill" style="color:${rarColor};">${escapeHtml(d.rarity)}</span>
+                <span class="pill" style="color:${catColor};">${escapeHtml(d.category)}</span>
+                ${fusionPill}
+                ${rbTag}
+                <span class="card-income">${escapeHtml(incomeDisplay)}</span>
+              </div>
             </div>
           </div>
         `;
@@ -860,6 +912,14 @@
       }).join("");
 
       document.getElementById("detailBody").innerHTML = `
+        <div class="detail-hero">
+          <img
+            src="images/${encodeURIComponent(d.id)}.png"
+            alt="Retrato de ${escapeHtml(d.name)}"
+            onerror="this.parentNode.style.display='none'"
+          >
+        </div>
+
         <div class="section-card">
           <div style="font-size:21px; font-weight:800; margin-bottom:8px;">${escapeHtml(d.name)}</div>
           <div class="card-meta">
